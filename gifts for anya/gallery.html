@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поздравление 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main-container">
+    <div class="gallery">
+      <img src="photo.jpg" alt="Фото 1">
+      <img src="photo2.jpg" alt="Фото 2">
+      <img src="02cbc691d64e8e00c9602b9b3262673a.jpg" alt="Фото 3">
+      <img src="photo4.jpg" alt="Фото 4">
+      <img src="photo5.jpg" alt="Фото 5">
+      <img src="photo6.jpg" alt="Фото 6">
+      <img src="photo7.jpg" alt="Фото 7">
+      <img src="photo8.jpg" alt="Фото 8">
+      <img src="photo9.jpg" alt="Фото 9">
+      <img src="photo10.jpg" alt="Фото 10">
+      <img src="photo11.jpg" alt="Фото 11">
+      <img src="photo12.jpg" alt="Фото 12">
+    </div>
+
+    <div class="text-block">
+      <h1>С Днём Рождения!</h1>
+      <p>
+        привет солнце с днюхой типа, первое наше твое день рождение, сразу хочу выразить свою благодарность что ты остаешься такой же приятной и смешной со мной, я тебя искренне люблю и эта любовь наша общая... типа.   оке. ыващ. бро скажу так.. ты самый лучший человек которого я встречал, самая красивая и великолепная девочка которую я встречал, самый интересный собеседник с кем мне приходилось общаться, ты всегда поддержишь в трудную минуту даже когда плохо тебе самой , ты любимка просто... вспоминаю все моменты с нашей первой встречи, вспомсинаю моменты с нашей второй встречи... когда мы первый раз обнялись как взялись за руку как первый раз я притронулся к твоим губам ,помню те моменты как мы курили сигареты в месте, помню как ты первый раз поцеловала меня в щечку, как было мило сидеть в двоем на лавочке и обниматься , держаться заруки, держать друг друга за волосы держать друг друга за долбоебов, вспоминаю как ты первый раз заплакала при мне и явытирал тебе слезки очень сильно боялся тебе навредить и я всегда так буду к тебе относиться ты моя маленькая куколка ты мой самый красивый цветок, я бы отдал все чтобы вернуться в те времена когда я приезжал в щецин, очень сильно тебя люблю и очень сильно скучаю по тебе , и еще раз с днем рождение анют, этот сегодняшний день только для тебя ты делаешь что захочешь тебе не в праве кто то что то запретить  любим, я хочу чтобы не в этот день вообще не плакала а если и плакала то от счастья любимка, знай я всегда буду рядом что бы не случилось даже если сам дьявол перейдет дорогу я отдам ему свою душу ток чтобы остаться с тобой мой ангелочек))) люблю целую С ДНЕМ РОЖДЕНИЯЯЯЯЯЯ АНЮЮЮЮЮТТТТТТ <333
+      </p>
+    </div>
+
+    <audio id="music" src="sound.mp3"></audio>
+  </div>
+
+  <!-- Растянутое фото под галереей -->
+  <div class="full-image-container">
+    <img src="bs.jpg" alt="Большое фото">
+  </div>
+
+  <!-- Модальное окно для фото -->
+  <div id="modal" class="modal">
+    <span id="close">&times;</span>
+    <img class="modal-content" id="modal-img">
+  </div>
+
+  <script>
+    // Музыка
+    window.addEventListener('load', () => {
+      const music = document.getElementById('music');
+      const playPromise = music.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          document.body.addEventListener('click', () => {
+            music.play();
+          }, { once: true });
+        });
+      }
+    });
+
+    // Модальное фото
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const close = document.getElementById('close');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'block';
+        modalImg.src = img.src;
+      });
+    });
+
+    close.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

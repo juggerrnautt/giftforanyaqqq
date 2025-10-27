@@ -1,0 +1,140 @@
+/* Общие стили */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #ff66b3;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* --- Стартовая страница --- */
+.start-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.start-container h1 {
+    font-size: 3em;
+    color: #ff99cc;
+    margin-bottom: 40px;
+}
+
+.start-container button {
+    background-color: #ff66b3;
+    color: #000;
+    border: none;
+    padding: 18px 60px;
+    font-size: 1.4em;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 102, 179, 0.6);
+    transition: all 0.3s ease;
+}
+
+.start-container button:hover {
+    transform: scale(1.08);
+    background-color: #ff99cc;
+}
+
+/* --- Страница с фото и текстом --- */
+.main-container {
+    display: flex;
+    align-items: flex-start; /* текст начинается сверху */
+    justify-content: center;
+    gap: 50px; /* расстояние между фото и текстом */
+    height: 100vh;
+    padding: 20px 50px; /* отступы сверху и снизу */
+    animation: fadeIn 1.5s ease-in-out;
+    overflow-y: auto; /* скролл при длинном тексте */
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 180px); /* немного меньше фото, чтобы текст помещался */
+    grid-auto-rows: 180px;
+    gap: 15px;
+    transform: rotate(0deg); /* без наклона */
+}
+
+.gallery img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ff66b3;
+    box-shadow: 0 0 15px rgba(255, 102, 179, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+.text-block {
+    max-width: 700px; /* увеличили ширину блока текста */
+    text-align: left;
+}
+
+h1 {
+    color: #ff99cc;
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #ffcce0;
+    font-size: 1.3em;
+    line-height: 1.6em;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Модальное окно для увеличения фото */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+  }
+  
+  .modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+  }
+  
+  #close {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  #close:hover {
+    color: #ff66b3;
+  }
+  .full-image-container img {
+    width: 100%;      /* растягиваем на всю ширину экрана */
+    height: auto;     /* сохраняем пропорции */
+    display: block;   /* убираем лишние отступы */
+    border: none;     /* без рамки */
+    margin-top: 20px; /* небольшой отступ сверху */
+}
